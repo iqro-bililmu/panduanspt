@@ -220,7 +220,7 @@ async function saveFile(name,blob){
     const a=document.createElement('a');
     a.href=url;a.download=name;
     document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
     m.textContent='Berkas siap: '+name;
   }catch(e){
     m.textContent='Gagal menyimpan berkas ('+((e&&e.code)||'error')+').';
@@ -231,8 +231,24 @@ function parts(d){const P=[['title','Hasil Perhitungan SPT Tahunan'],['small','S
  if(d.wn.length)P.push(['h','Catatan'],...d.wn.map(x=>['p','• '+x]));
  P.push(['small','Dokumen ini hasil simulasi edukasi, bukan keputusan DJP. Untuk kepastian, hubungi Kring Pajak 1500200 atau KPP Anda.']);return P}
 function sheets(d){return[['Ringkasan',[['Hasil perhitungan SPT Tahunan (simulasi edukasi)'],[],...d.sum,[],['Catatan'],...d.wn.map(x=>[x]),['Simulasi edukasi, bukan keputusan DJP.']],[40,50]],['Input',[['Data','Nilai'],...d.inp],[46,28]],['Lembar hitung',[['Uraian','Keterangan','Nilai (Rp)'],...d.ws],[40,44,20]],['Tarif Pasal 17',[['Lapisan PKP','Tarif','PKP di lapisan (Rp)','Pajak (Rp)'],...d.lap],[34,10,22,18]],...(d.cm.length?[['Cocokkan Coretax',[['Uraian','Coretax (Rp)','Hitungan (Rp)','Selisih (Rp)'],...d.cm],[36,18,18,18]]]:[])]}
-async function saveXlsx(){const wb=XLSX.utils.book_new();sheets(report()).forEach(([n,aoa,w])=>{const s=XLSX.utils.aoa_to_sheet(aoa);Object.keys(s).forEach(k=>{if(k[0]!=='!'&&typeof s[k].v==='number')s[k].z='#,##0'});s['!cols']=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,s,n)});
- return saveFile('spt-hasil-perhitungan.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]))}
+async function saveXlsx(){
+  const wb = XLSX.utils.book_new();
+  sheets(report()).forEach(([n, aoa, w]) => {
+    const s = XLSX.utils.aoa_to_sheet(aoa);
+    Object.keys(s).forEach(k => {
+      if (k[0] !== '!' && typeof s[k].v === 'number') s[k].z = '#,##0';
+    });
+    s['!cols'] = w.map(x => ({ wch: x }));
+    XLSX.utils.book_append_sheet(wb, s, n);
+  });
+  return saveFile(
+    'spt-hasil-perhitungan.xlsx',
+    new Blob(
+      [XLSX.write(wb, { bookType: 'xlsx', type: 'array' })],
+      { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }
+    )
+  );
+}
 const fm=(v,k)=>v==null?'':esc(typeof v==='number'?(k?R(v):v.toLocaleString('id-ID')):v);
 const docHTML=d=>parts(d).map(([k,a,b])=>k==='title'?`<h3>${esc(a)}</h3>`:k==='small'?`<p class="ps">${esc(a)}</p>`:k==='h'?`<h4>${esc(a)}</h4>`:k==='p'?`<p>${esc(a)}</p>`:`<table class="pv"><tr>${a.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${b.map(r=>`<tr>${r.map((v,i)=>`<td class="${i&&typeof v==='number'?'r':''}">${fm(v,1)}</td>`).join('')}</tr>`).join('')}</table>`).join('');
 const sheetHTML=([n,aoa,w])=>{const c=Math.max(...aoa.map(r=>r.length),1),L=i=>String.fromCharCode(65+i);
@@ -252,7 +268,13 @@ async function saveDocx(){const d=report(),B=parts(d).map(([k,a,b,c])=>k==='titl
  z.file('[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
  z.file('_rels/.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
  z.file('word/document.xml',X+`<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${B.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>`);
- return saveFile('spt-hasil-perhitungan.docx',await z.generateAsync({type:'blob'}))}
+return saveFile(
+  'spt-hasil-perhitungan.docx',
+  await z.generateAsync({
+    type: 'blob',
+    mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+  })
+);
 const TH=[['auto','Otomatis'],['light','Cerah'],['dark','Gelap']];
 let th='auto';try{th=localStorage.getItem('spt-tema')||'auto'}catch(e){}
 function theme(t){th=t;const r=document.documentElement;t==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',t);try{localStorage.setItem('spt-tema',t)}catch(e){}
