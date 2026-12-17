@@ -275,6 +275,7 @@ return saveFile(
     mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
   })
 );
+}
 const TH=[['auto','Otomatis'],['light','Cerah'],['dark','Gelap']];
 let th='auto';try{th=localStorage.getItem('spt-tema')||'auto'}catch(e){}
 function theme(t){th=t;const r=document.documentElement;t==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',t);try{localStorage.setItem('spt-tema',t)}catch(e){}
