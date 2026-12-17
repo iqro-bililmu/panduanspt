@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulator dan Kalkulator SPT Tahunan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Caveat:wght@600&display=swap">
+<meta name="claude:search" content="Dua halaman edukasi SPT Tahunan PPh orang pribadi. Halaman Simulasi: jawab pertanyaan (pasangan, zakat, bukti potong lain, lebih dari satu A1, pekerja bebas, usaha) dan lihat dampaknya ke pajak terutang. Halaman Kalkulator: lembar hitung dari 1721-A1, NPPN, PPh final UMKM, dan pencocokan dengan Coretax. Biru, mirip kalkulator pajak.">
+<style>
+:root{--bg:#faf5ef;--card:#fffdf9;--tx:#2a1f1a;--mut:#6f5f56;--pri:#8f2f2a;--pt:#fff;--bd:#eadfd3;--gd:#a98650;--ok:#3f7d4e;--wn:#b7791f;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1d1613;--card:#2a1f1b;--tx:#f3e8e0;--mut:#bfa99c;--pri:#e08a7a;--pt:#1d1613;--bd:#44322b;--gd:#d1ad78;--ok:#6fc48a;--wn:#f0b35a;--bad:#ff8f84}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1d1613;--card:#2a1f1b;--tx:#f3e8e0;--mut:#bfa99c;--pri:#e08a7a;--pt:#1d1613;--bd:#44322b;--gd:#d1ad78;--ok:#6fc48a;--wn:#f0b35a;--bad:#ff8f84}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg) radial-gradient(900px 420px at 88% -8%,rgba(176,90,60,.12),transparent) no-repeat;color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:9}
+main{max-width:960px;margin:0 auto;padding:16px}
+.note{font-size:13px;color:var(--mut);border-left:3px solid var(--pri);padding:6px 10px;background:var(--card);border-radius:6px}
+h1,h2{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600}h1{font-size:clamp(32px,7vw,48px);line-height:1.08;letter-spacing:-.015em;margin:6px 0 12px}h2{font-size:19px;margin:0 0 8px}h3{font-size:14px;margin:12px 0 4px}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs a{flex:1;text-align:center;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--pri);text-decoration:none;font-weight:700}.tabs a.on{background:var(--pri);color:var(--pt)}
+.g{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:820px){.g{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(80,40,20,.06),0 8px 22px rgba(80,40,20,.05)}.g .card{margin:0}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;margin:10px 0;padding:10px 16px}
+.mut{color:var(--mut);font-size:14px}
+label{display:block;margin:10px 0;font-size:14px;font-weight:600}label small{display:block;font-weight:400;color:var(--mut)}
+input[type=text],select{width:100%;margin-top:4px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+.chk{display:flex;gap:10px;align-items:center}.chk input{width:18px;height:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--pri);padding:8px 12px;font-size:14px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;color:var(--tx);padding:10px 12px}.opt.on{border:2px solid var(--pri);background:var(--card)}.opt span{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.badge{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:700;color:#fff}
+.nihil{background:var(--ok)}.kurang{background:var(--bad)}.lebih{background:var(--wn)}
+.big{font-size:26px;font-weight:800;margin:0 8px}
+.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}td:last-child,th:last-child,th.r{text-align:right;white-space:nowrap}
+tr.t td{font-weight:700}td small{display:block;color:var(--mut);font-size:12px}.z td{color:var(--mut)}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+.cm{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.ch{border:1px solid var(--bd);border-radius:10px;padding:4px 12px;margin:8px 0}
+ul,ol{padding-left:20px;margin:6px 0}
+.pvh,.pvf{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#pvt{width:max-content;margin-bottom:10px}#pvx .pvc{max-height:540px;overflow:auto;padding:14px;background:var(--bg);border:1px solid var(--bd);border-radius:12px}#pvx .pvf{padding:10px 0 0}
+.paper{background:#fff;color:#222;max-width:680px;margin:0 auto;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,.25);font:14px/1.45 Calibri,Arial,sans-serif}.paper h3{font:700 22px Calibri,Arial,sans-serif;margin:0 0 4px}.paper h4{font:700 15px Calibri,Arial,sans-serif;margin:16px 0 4px}.paper p{margin:3px 0}.paper .ps{font-size:11px;color:#555}
+.pv{width:100%;border-collapse:collapse;margin:4px 0;font-size:12.5px}.pv th,.pv td{border:1px solid #bbb;padding:4px 6px;color:#222;text-align:left;white-space:normal}.pv th{background:#f1ece6}.pv td.r{text-align:right}
+.xl{font-size:12.5px;border-collapse:collapse;background:#fff;color:#222}.xl td,.xl th{border:1px solid #d0d0d0;padding:3px 7px;white-space:nowrap;color:#222}.xl th{background:#eee;font-weight:600;text-align:center}.xl td{text-align:left}.xl td.r{text-align:right}
+.sht{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.sht button.on,.pri{background:var(--pri);color:var(--pt);border-color:var(--pri)}
+@media print{.tabs,.how,.th,.note,button,#xb{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}input.auto{font-style:italic;color:var(--mut)}li{margin:4px 0}a{color:var(--pri)}
+footer{font-size:12px;color:var(--mut);margin:20px 0}
+.tabs a{border-radius:99px}.hero{padding:22px 0 6px}.eye{font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--gd)}
+.lead{font-size:17px;color:var(--mut);max-width:580px;margin:0 0 6px}
+.script{font-family:Caveat,"Segoe Script","Bradley Hand",cursive;font-size:26px;color:var(--pri);display:inline-block;transform:rotate(-2deg)}
+.how{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:4px 16px;margin:12px 0}
+.how summary{cursor:pointer;font:600 18px Fraunces,Georgia,serif;padding:10px 0}
+.steps{display:grid;gap:10px;grid-template-columns:1fr;padding:4px 0 8px}@media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
+.st{border:1px solid var(--bd);border-radius:12px;padding:12px;background:var(--bg);display:grid;gap:4px;font-size:14px}.st span{color:var(--mut)}
+.st i{font-style:normal;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--pri);color:var(--pri);display:grid;place-items:center;font-size:12px;font-weight:700}
+.step{margin:26px 4px 4px;font-size:22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.th{display:flex;border:1px solid var(--bd);border-radius:99px;background:var(--card);padding:3px}.th button{border:0;background:transparent;border-radius:99px;padding:5px 11px;font-size:13px;color:var(--mut)}.th button.on{background:var(--pri);color:var(--pt)}
+</style></head><body><main>
+<header class="hero"><div class="top"><div class="eye">SIMULATOR SPT TAHUNAN</div><div class="th" id="th" role="group" aria-label="Tema tampilan"></div></div>
+<h1>Pahami pajakmu, sebelum lapor.</h1>
+<p class="lead">Masukkan data dari bukti potong A1, coba ubah jawabannya, dan lihat bagaimana setiap pilihan mengubah pajak terutang Anda.</p>
+<span class="script">mulai dari sini ↓</span></header>
+<details class="how" open><summary>Cara menggunakan</summary><div class="steps">
+<div class="st"><i>1</i><b>Isi data A1</b><span>Ambil gaji bruto dan status PTKP dari bukti potong 1721-A1, atau pakai contoh Tuan A.</span></div>
+<div class="st"><i>2</i><b>Jawab di Simulasi</b><span>Pilih jawaban untuk tiap pertanyaan. Setiap pilihan langsung menampilkan hasilnya.</span></div>
+<div class="st"><i>3</i><b>Cek di Kalkulator</b><span>Lihat langkah hitungnya, lalu cocokkan dengan angka di Coretax.</span></div></div>
+<p class="mut" style="margin:0 0 12px">Hijau berarti nihil, merah kurang bayar, oranye lebih bayar. Angka berubah otomatis saat Anda mengetik.</p></details>
+<div class="tabs" id="nav"></div>
+<p class="note"><b>Simulasi edukasi, bukan keputusan DJP.</b> Untuk kepastian, hubungi Kring Pajak 1500200 atau KPP tempat Anda terdaftar.</p>
+<div id="bar" class="card"></div>
+<div id="app"></div>
+<footer id="ft"></footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+// ===== ENGINE: aturan tahun pajak 2025/2026 (UU HPP, PMK 168/2023, PP 55/2022 s.t.d.d PP 20/2026) =====
+const CFG={ptkp:54e6,kawin:4.5e6,tang:4.5e6,maxTang:3,bjPct:.05,bjMaks:6e6,max:4.8e9,final:.005,bebas:500e6,
+ lap:[[60e6,.05],[250e6,.15],[500e6,.25],[5e9,.30],[Infinity,.35]]};
+const ptkp=(k,t)=>CFG.ptkp+(k?CFG.kawin:0)+CFG.tang*Math.min(t,CFG.maxTang);
+const kode=(k,t)=>(k?'K':'TK')+'/'+Math.min(t,3);
+function pajak(pkp){let s=Math.max(0,Math.floor(pkp/1000)*1000),p=0,t=0,rows=[];
+ for(const[b,r]of CFG.lap){const x=Math.max(0,Math.min(s,b-p)),v=x*r;rows.push({lo:p,hi:b,r,x,v});t+=v;s-=x;p=b}return{t,rows}}
+const R=n=>(n<0?'−':'')+'Rp'+Math.abs(Math.round(n)).toLocaleString('id-ID');
+function calc(S,strict){
+ let nk=0,pphA=0,per=0;
+ const a=S.a1.map(x=>{const pg=x.pg==null?Math.min(x.bruto*CFG.bjPct,CFG.bjMaks):x.pg,neto=x.bruto-pg,pA=ptkp(x.k,x.t),ref=pajak(neto-pA).t,pph=x.pph==null?(strict&&!S.est?0:ref):x.pph;nk+=neto;pphA+=pph;per+=ref;return{pg,neto,pph,pA,ref}});
+ const P=S.pb,U=S.us,w=[],pbN=P.on?Math.round(P.omzet*P.norma/100):0,omz=(P.on?P.omzet:0)+(U.on?U.omzet:0);
+ const fin=!!(U.on&&U.mode==='final'&&omz<=CFG.max),final=fin?Math.round(Math.max(0,U.omzet-CFG.bebas)*CFG.final):0,usN=U.on&&!fin?U.neto:0;
+ const neto=nk+pbN+usN,nKena=Math.max(0,neto-S.zakat),pS=ptkp(S.a1[0].k,S.a1[0].t);
+ let ptk=pS,base=nKena,iN=0;if(S.kel==='phmt'){iN=Math.max(0,S.iB-S.iP);ptk=pS+(iN>0?CFG.ptkp:0);base+=iN}
+ const pkp=Math.max(0,Math.floor((base-ptk)/1000)*1000),g=pajak(pkp);
+ let ter=g.t;if(S.kel==='phmt'&&base>0)ter=g.t*nKena/base;ter=Math.round(ter);
+ const kr=Math.round(pphA+S.bupot+(P.on?P.kredit:0)+(U.on&&!fin?U.kredit:0)),sel=ter-kr,status=sel===0?'nihil':sel>0?'kurang':'lebih';
+ const lr=[...g.rows].reverse().find(x=>x.x>0),n=a.length;
+ if(n>1)w.push(`Ada ${n} A1: PTKP dipakai ${n}× di A1 tetapi hanya 1× di SPT. Pajak gabungan bisa lebih besar sekitar ${R(pajak(nk-pS).t-per)} dari total PPh yang dipotong.`);
+ if(P.on&&!P.npb)w.push('Pekerja bebas: NPPN hanya boleh dipakai bila pemberitahuan NPPN sudah disampaikan ke DJP. Bila belum, neto dihitung lewat pembukuan (isi neto manual di usaha/pekerjaan).');
+ if(omz>=CFG.max)w.push('Omzet gabungan usaha dan pekerjaan bebas mencapai Rp4,8 miliar atau lebih: wajib pembukuan, NPPN dan PPh final tidak berlaku.');
+ if(fin&&P.on)w.push('Omzet pekerja bebas ikut dihitung ke batas Rp4,8 miliar untuk PPh final usaha.');
+ if(fin&&U.omzet<=CFG.bebas)w.push('Omzet usaha sampai Rp500 juta (orang pribadi) tidak dikenai PPh final.');
+ if(U.on&&!fin&&U.mode==='final'&&omz>CFG.max)w.push('PPh final tidak berlaku karena omzet melewati Rp4,8 miliar; isi neto usaha secara manual.');
+ if(S.kel==='phmt')w.push('PH/MT: pajak dihitung dari neto gabungan suami dan istri, lalu dibagi proporsional. Lihat penjelasan dan langkah yang perlu dilakukan di bagian PH/MT.');
+ return{a,pbN,usN,final,fin,neto,nKena,pS,ptk,base,iN,pkp,rows:g.rows,gab:g.t,ter,kr,sel,status,pphA,w,marg:lr?lr.r:0,
+  m:n===1&&!P.on&&!U.on&&S.kel!=='phmt'&&!S.zakat&&status==='nihil',miss:!!strict&&!S.est&&S.a1.some(x=>x.pph==null&&x.bruto>0),empty:S.a1.every(x=>!x.bruto)&&!pbN&&!usN,estUsed:S.a1.some(x=>x.pph==null&&x.bruto>0)&&(!strict||!!S.est)}}
+const mk=(ex=1)=>({a1:[{bruto:ex?300e6:0,pg:null,pph:null,k:ex,t:ex?3:0}],k:ex,t:ex?3:0,kel:ex?'gabung':'tidak',iB:0,iP:0,iPph:0,est:0,zakat:0,bupot:0,
+ pb:{on:0,omzet:0,norma:50,npb:1,kredit:0},us:{on:0,mode:'final',omzet:0,neto:0,kredit:0},c:{}});
+function mkPH(){const s=mk(0);s.a1=[{bruto:480e6,pg:null,pph:71.75e6,k:1,t:1}];s.k=1;s.t=1;s.kel='phmt';s.iB=533.5e6;s.iP=6e6;s.iPph=87.375e6;return s}
+function PHT(n){const s=mk();s.kel='phmt';s.k=1;s.t=1;if(n===1){s.a1=[{bruto:480e6,pg:null,pph:71.75e6,k:1,t:1}];s.iB=533.5e6;s.iP=6e6;return calc(s).sel===27333275}s.a1=[{bruto:200e6,pg:0,pph:0,k:1,t:1}];s.iB=300e6;s.iP=0;return calc(s).ter===25.9e6}
+function selfTest(){const A=calc(mk()),B=mk();B.a1[0].pph=29.325e6;
+ const C=mk(0);C.us={on:1,mode:'final',omzet:600e6,neto:0,kredit:0};const D=mk();D.a1.push({bruto:100e6,pg:null,pph:null,k:0,t:0});
+ return[A.status==='nihil'&&A.pkp===222e6,calc(B).sel===-2025000,calc(C).final===5e5,calc(D).w.length>0&&calc(D).sel>0,pajak(300e6).t===44e6,PHT(1),PHT(2),calc(mk(),1).miss===true&&calc({...mk(),est:1},1).miss===false&&calc(mk(0)).empty===true]}
+
+// ===== UI =====
+let S=mk(),LAST=null;const $=s=>document.querySelector(s);
+const get=p=>p.split('.').reduce((o,k)=>o?.[k],S);
+const setp=(p,v)=>{const k=p.split('.');let o=S;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v};
+const MI=(p,l,h,auto)=>{const v=get(p);return`<label>${l}<input type="text" inputmode="numeric" data-m="${p}" ${auto?`data-auto="${p}"`:''} value="${v?v.toLocaleString('id-ID'):''}" placeholder="${auto?'otomatis':'0'}">${h?`<small>${h}</small>`:''}</label>`};
+const SL=(p,l,o)=>`<label>${l}<select data-s="${p}">${o.map(([v,t])=>`<option value="${v}" ${String(get(p))===String(v)?'selected':''}>${t}</option>`).join('')}</select></label>`;
+const CK=(p,l)=>`<label class="chk"><input type="checkbox" data-b="${p}" ${get(p)?'checked':''}>${l}</label>`;
+const ST=(a,b,t)=>`<h3>${t}</h3><div class="row">${SL(a,'Status',[[0,'Tidak kawin (TK)'],[1,'Kawin (K)']])}${SL(b,'Tanggungan',[[0,'0'],[1,'1'],[2,'2'],[3,'3']])}</div>`;
+const lab=r=>r.status==='nihil'?'Nihil':(r.status==='kurang'?'Kurang bayar ':'Lebih bayar ')+R(Math.abs(r.sel));
+const NORMA='<a href="https://pajak.go.id/id/peraturan-direktur-jenderal-pajak-nomor-17pj2015" target="_blank" rel="noopener">Lampiran PER-17/PJ/2015</a>';
+
+// Kartu pertanyaan halaman Simulasi: [label, patch, terpilih?]
+const A1N=()=>({bruto:60e6,pg:null,pph:null,k:0,t:0});
+const CARDS=[
+ {t:'Apakah pasangan Anda bekerja?',o:[['Tidak / tidak kawin',s=>{s.kel='tidak'},s=>s.kel==='tidak'],['Ya, istri satu pemberi kerja (gabung)',s=>{s.kel='gabung'},s=>s.kel==='gabung'],['Pisah harta / memilih terpisah (PH/MT)',s=>{s.kel='phmt';s.iB=s.iB||300e6;s.iP=s.iP||6e6},s=>s.kel==='phmt']],
+  x:i=>i===2?`<div class="row">${MI('iB','Bruto istri')}${MI('iP','Pengurang istri')}${MI('iPph','PPh dipotong istri')}</div>`:i===1?'<p class="mut">Penghasilan istri dari satu pemberi kerja dilaporkan sebagai penghasilan final, tidak dijumlahkan ke neto Anda.</p>':''},
+ {t:'Ada zakat/sumbangan keagamaan wajib yang dibayar sendiri?',o:[['Tidak',s=>{s.zakat=0},s=>!s.zakat],['Ya (angka contoh Rp2,5 juta)',s=>{s.zakat=s.zakat||2.5e6},s=>s.zakat>0]],x:i=>i?MI('zakat','Jumlah zakat/sumbangan'):''},
+ {t:'Ada bukti potong lain (kredit pajak)?',o:[['Tidak',s=>{s.bupot=0},s=>!s.bupot],['Ya (angka contoh Rp1 juta)',s=>{s.bupot=s.bupot||1e6},s=>s.bupot>0]],x:i=>i?MI('bupot','PPh dipotong pihak lain','Penghasilannya juga harus ikut dilaporkan'):''},
+ {t:'Apakah Anda punya lebih dari satu pemberi kerja (A1 kedua)?',o:[['Tidak',s=>{s.a1=s.a1.slice(0,1)},s=>s.a1.length===1],['Ya (contoh bruto Rp60 juta)',s=>{if(s.a1.length<2)s.a1.push(A1N())},s=>s.a1.length>1]],x:i=>i?MI('a1.1.bruto','Bruto A1 kedua','Detail pengurang dan PPh ada di halaman Kalkulator'):''},
+ {t:'Apakah ada penghasilan dari pekerjaan bebas (freelance, profesi)?',o:[['Tidak',s=>{s.pb.on=0},s=>!s.pb.on],['Ya (contoh omzet Rp100 juta)',s=>{s.pb.on=1;s.pb.omzet=s.pb.omzet||100e6},s=>s.pb.on]],
+  x:i=>i?`${MI('pb.omzet','Peredaran bruto setahun')}${MI('pb.norma','Norma (%)','Beda per profesi dan wilayah: '+NORMA)}${SL('pb.npb','Pemberitahuan NPPN',[[1,'Sudah disampaikan'],[0,'Belum']])}${MI('pb.kredit','Kredit pajak (PPh 23/21/25)')}`:''},
+ {t:'Apakah Anda punya usaha perorangan?',o:[['Tidak',s=>{s.us.on=0},s=>!s.us.on],['Ya, PPh final 0,5% (contoh omzet Rp600 juta)',s=>{s.us.on=1;s.us.mode='final';s.us.omzet=s.us.omzet||600e6},s=>s.us.on&&s.us.mode==='final'],['Ya, neto biasa Pasal 17 (contoh Rp50 juta)',s=>{s.us.on=1;s.us.mode='normal';s.us.neto=s.us.neto||50e6;s.us.omzet=s.us.omzet||200e6},s=>s.us.on&&s.us.mode!=='final']],
+  x:i=>i===1?MI('us.omzet','Omzet usaha setahun','PPh final = 0,5% × (omzet − Rp500 juta)'):i===2?`${MI('us.omzet','Omzet usaha setahun')}${MI('us.neto','Penghasilan neto usaha')}${MI('us.kredit','Kredit pajak (PPh 25)')}`:''}];
+const ap=f=>{const s=structuredClone(S);f(s);return s};
+
+function viewS(){return`<div class="card"><h2>Langkah 1 · Data dasar dari A1</h2>${MI('a1.0.bruto','Gaji bruto setahun')}<div class="row">${SL('a1.0.k','Status PTKP (dari A1)',[[0,'TK'],[1,'K']])}${SL('a1.0.t','Tanggungan (dari A1)',[[0,'0'],[1,'1'],[2,'2'],[3,'3']])}</div>
+ <p class="mut">Asumsi simulasi: pemberi kerja memotong PPh sesuai aturan, jadi titik awalnya hampir selalu nihil. Yang Anda lihat adalah dampak dari perubahan jawaban. Untuk memeriksa angka asli di A1, pakai Kalkulator. <button data-ex="1">Contoh Tuan A (panduan DJP)</button> <button data-ex="2">Contoh PH/MT (panduan DJP)</button> <button data-ex="0">Kosongkan</button></p></div>
+ <h2 class="step">Langkah 2 · Pilih jawaban, lihat dampaknya</h2>${CARDS.map((c,ci)=>{const si=c.o.findIndex(o=>o[2](S));return`<div class="card"><h2>${c.t}</h2>${c.o.map((o,oi)=>`<button class="opt ${oi===si?'on':''}" data-q="${ci}:${oi}">${o[0]}<span id="o${ci}_${oi}"></span></button>`).join('')}${c.x(si)}</div>`}).join('')}
+ <div class="card"><h2>Catatan dan peringatan</h2><ul id="warn"></ul></div><div class="card" id="phmt"></div>`}
+
+function viewK(){const A=S.a1.map((x,i)=>`<div class="ch"><h3>A1 #${i+1} ${i?`<button data-rm="${i}">Hapus</button>`:''}</h3>${MI(`a1.${i}.bruto`,'Penghasilan bruto')}${MI(`a1.${i}.pg`,'Pengurang penghasilan bruto','Terisi otomatis (5%, maks Rp6 juta per A1). Ubah jika A1 Anda berbeda.',1)}${MI(`a1.${i}.pph`,'PPh Pasal 21 dipotong','Isi dari angka 21 di A1 Anda. Ini angka asli dari dokumen, bukan hasil hitungan.',1)}${ST(`a1.${i}.k`,`a1.${i}.t`,'Status PTKP di A1'+(i?'':' (juga dipakai di SPT)'))}</div>`).join('');
+ return`<div class="g"><div class="card"><h2>1. Penghasilan dari pekerjaan (A1)</h2><p class="mut">Isi dari bukti potong 1721-A1 Anda. Isi dari bukti potong 1721-A1 Anda. Pengurang terisi otomatis dan bisa diubah. PPh Pasal 21 perlu Anda isi dari A1 agar hasilnya nyata.</p>${A}<button data-add="1">+ Tambah A1</button> <button data-est="${S.est?0:1}">${S.est?'Isi PPh dari A1':'Belum punya A1? Pakai estimasi'}</button></div>
+ <div class="card"><h2>2. Keadaan di SPT</h2>${SL('kel','Penghasilan pasangan',[['tidak','Tidak ada / tidak kawin'],['gabung','Istri satu pemberi kerja (gabung)'],['phmt','Pisah harta / memilih terpisah']])}${S.kel==='phmt'?`<div class="row">${MI('iB','Bruto istri')}${MI('iP','Pengurang istri')}${MI('iPph','PPh dipotong istri')}</div>`:''}${MI('zakat','Zakat/sumbangan wajib','Dibayar tidak lewat pemberi kerja')}${MI('bupot','Bukti potong lain (kredit)')}</div>
+ <div class="card"><h2>3. Pekerjaan bebas</h2>${CK('pb.on','Ada penghasilan pekerjaan bebas')}${S.pb.on?`${MI('pb.omzet','Peredaran bruto setahun')}${MI('pb.norma','Norma (%)','Lihat '+NORMA+' (per profesi dan wilayah)')}${SL('pb.npb','Pemberitahuan NPPN',[[1,'Sudah disampaikan'],[0,'Belum']])}${MI('pb.kredit','Kredit pajak')}`:''}</div>
+ <div class="card"><h2>4. Usaha perorangan</h2>${CK('us.on','Ada penghasilan usaha')}${S.us.on?`${SL('us.mode','Metode',[['final','PPh final 0,5%'],['normal','Neto biasa (Pasal 17)']])}${MI('us.omzet','Omzet setahun')}${S.us.mode==='final'?'':MI('us.neto','Penghasilan neto usaha')+MI('us.kredit','Kredit pajak (PPh 25)')}`:''}</div></div>
+ <div class="card"><h2>5. Lembar hitung</h2><div class="sc" id="ws"></div></div>
+ <div class="card"><h2>6. Tarif Pasal 17 per lapisan</h2><div class="sc" id="lap"></div></div>
+ <div class="card"><h2>7. Cocokkan dengan Coretax</h2><p class="mut">Isi angka dari Perhitungan Pajak Terutang di Coretax. Kolom kosong tidak diperiksa.</p>${[['neto','Penghasilan neto'],['ptkp','PTKP'],['pkp','PKP'],['ter','PPh terutang'],['dip','PPh dipotong/dipungut pihak lain'],['sel','Kurang/lebih bayar (tanpa tanda)']].map(c=>`<div class="cm"><label>${c[1]}<input type="text" inputmode="numeric" data-cc="${c[0]}" value="${S.c[c[0]]!=null?S.c[c[0]].toLocaleString('id-ID'):''}" placeholder="(opsional)"></label><div class="mut" id="v_${c[0]}"></div><div id="m_${c[0]}"></div></div>`).join('')}<ul id="dg"></ul></div>
+ <div class="card"><h2>8. Pratinjau dan unduh hasil</h2><p class="mut">Beginilah tampilan berkas Word dan Excel Anda, dan ikut berubah saat data diubah. Unduh bila sudah sesuai. Untuk PDF, gunakan menu Export di artifact.</p><div id="pvx" hidden><div class="th" id="pvt"></div><div class="pvc" id="pvc"></div><div class="pvf" id="pvf"></div></div><div id="xb"></div><p class="mut" id="xm"></p></div>
+ <div class="card"><h2>Peringatan</h2><ul id="warn"></ul></div><div class="card" id="phmt"></div>`}
+
+function phmtHTML(r){const sS=pajak(r.nKena-r.pS).t,sI=pajak(r.iN-CFG.ptkp).t,bI=r.gab-r.ter,G=calc(ap(s=>{s.kel='gabung'})),pc=r.base?Math.round(r.nKena/r.base*100):0;
+ const row=(a,b,c)=>`<tr class="${c?'t':''}"><td>${a}</td><td>${R(b)}</td></tr>`;
+ return`<h2>Pisah harta / memilih terpisah (PH/MT)</h2><h3>Kenapa bisa kurang bayar?</h3>
+ <p>Pemberi kerja memotong PPh suami dan istri sendiri-sendiri, jadi masing-masing memakai lapisan tarif dari bawah. Di SPT, neto keduanya dijumlahkan dan dikenai tarif Pasal 17 sekaligus, lalu pajaknya dibagi menurut proporsi neto. Penghasilan gabungan naik ke lapisan tarif yang lebih tinggi (saat ini tarif marginalnya ${r.marg*100}%).</p>
+ <div class="sc"><table>${row('Jika dihitung sendiri-sendiri (suami + istri)',sS+sI)}${row('Dihitung gabungan (PKP '+R(r.pkp)+')',r.gab)}${row('Tambahan akibat penggabungan',r.gab-sS-sI,1)}${row('Bagian suami ('+pc+'% dari neto gabungan)',r.ter)}${row('PPh dipotong suami',r.kr)}${row('Kurang/(lebih) bayar suami',r.sel,1)}${row('Bagian istri ('+(r.base?100-pc:0)+'%)',bI)}${row('PPh dipotong istri',S.iPph)}${row('Kurang/(lebih) bayar istri',bI-S.iPph,1)}</table></div>
+ <p class="mut">Menurut panduan DJP, total pajak PH/MT cenderung lebih besar daripada NPWP gabung. Bila NPWP gabung dan istri hanya punya satu pemberi kerja, penghasilan istri dianggap final, dan hasil Anda menjadi: ${lab(G)}.</p>
+ <h3>Apa yang perlu dilakukan?</h3><ol>
+ <li><b>Pastikan dasar pilihannya.</b> PH memerlukan perjanjian pemisahan harta dan penghasilan secara tertulis. MT dipilih bila istri ingin menjalankan hak dan kewajiban pajaknya sendiri.</li>
+ <li><b>Perbarui Data Unit Keluarga di Coretax</b> (Portal Saya, Profil Saya, Informasi Umum, Edit, Unit Pajak Keluarga). Di akun suami, NIK istri berstatus Kepala Unit Keluarga Lainnya (PH/MT). Di akun istri, isi NIK suami dan nomor KK. Data tanggungan tidak otomatis menentukan PTKP, jadi status PTKP dipilih sendiri.</li>
+ <li><b>Di Induk SPT</b> pilih PH atau MT pada bagian A.7 dan isi NIK pasangan, sehingga Lampiran 4 muncul. Kolom PTKP dan PKP di induk tidak diisi manual karena hasilnya berasal dari Lampiran 4.</li>
+ <li><b>Hapus penghasilan dan bukti potong istri</b> dari Lampiran 1 bagian D dan E di SPT suami bila ter-prefill. Datanya diisi di Lampiran 4 bagian B.</li>
+ <li><b>Isi neto non-final masing-masing.</b> Bila istri hanya punya penghasilan final atau bukan objek pajak, neto istri diisi Rp0 dan PTKP hanya milik suami (contoh K/1 Rp63 juta), bukan PTKP gabungan.</li>
+ <li><b>Siapkan dana kurang bayar</b> sebelum klik Bayar dan Lapor. Kode billing dibuat otomatis, dan tiap pasangan melapor serta membayar bagiannya sendiri.</li></ol>`}
+function barX(r,K){if(r.empty)return'<span class="badge" style="background:var(--mut)">BELUM ADA DATA</span> <span class="mut">Isi penghasilan bruto dari A1, atau pilih contoh di halaman Simulasi.</span>';
+ if(K&&r.miss)return'<span class="badge" style="background:var(--wn)">BELUM LENGKAP</span> <span class="mut">Isi PPh Pasal 21 dari A1 Anda. Belum punya A1? Pilih Pakai estimasi.</span>';return''}
+function paint(){const K=location.hash==='#kalkulator',r=calc(S,K);
+ $('#bar').innerHTML=barX(r,K)||`<span class="badge ${r.status}">${r.status==='nihil'?'NIHIL':r.status==='kurang'?'KURANG BAYAR':'LEBIH BAYAR'}</span><span class="big">${R(Math.abs(r.sel))}</span><span class="mut">Tarif marginal ${r.marg*100}% · lapor via ${r.m?'M-Pajak/Portal Coretax':'Portal Coretax'}${r.final?` · PPh final usaha ${R(r.final)} (terpisah)`:''}</span>`;
+ $('#warn').innerHTML=r.w.map(x=>`<li>${x}</li>`).join('')||'<li>Tidak ada peringatan.</li>';
+ if(r.estUsed&&!barX(r,K))$('#bar').insertAdjacentHTML('beforeend','<div class="mut" style="margin-top:4px">PPh Pasal 21 A1 memakai estimasi (anggapan pemberi kerja memotong sesuai aturan), bukan angka dari dokumen.</div>');
+ const pe=$('#phmt');if(pe){pe.style.display=S.kel==='phmt'?'':'none';pe.innerHTML=S.kel==='phmt'?phmtHTML(r):''}
+ document.querySelectorAll('[data-auto]').forEach(e=>{const[,i,f]=e.dataset.auto.split('.'),auto=get(e.dataset.auto)==null,show=f==='pg'||S.est;
+  if(auto&&show){if(document.activeElement!==e){e.value=r.a[i][f].toLocaleString('id-ID');e.classList.add('auto')}}else{e.classList.remove('auto');if(auto&&document.activeElement!==e)e.value=''}
+  e.placeholder=f==='pph'&&!S.est?'isi dari angka 21 di A1':'0'});
+ if(!K){CARDS.forEach((c,ci)=>c.o.forEach((o,oi)=>{const q=calc(ap(o[1])),d=q.sel-r.sel,e=$(`#o${ci}_${oi}`);if(e)e.textContent=`${lab(q)}${d?` · ${d>0?'+':''}${R(d)} dibanding kondisi sekarang`:''}`}));return}
+ const ph=S.kel==='phmt',W=[...r.a.map((x,i)=>[`A1 #${i+1}: neto`,`bruto − pengurang ${R(x.pg)}`,x.neto]),['Neto karyawan (Σ A1)','',S.a1.length>1?r.a.reduce((s,x)=>s+x.neto,0):r.a[0].neto,1],
+ ...(S.pb.on?[['Neto pekerjaan bebas',`omzet × norma ${S.pb.norma}%`,r.pbN]]:[]),...(r.usN?[['Neto usaha','manual',r.usN]]:[]),['Penghasilan neto','semua sumber non-final',r.neto,1],
+ ...(S.zakat?[['Zakat/sumbangan wajib','mengurangi neto',-S.zakat]]:[]),...(ph?[['Neto istri','',r.iN]]:[]),
+ [`PTKP ${ph?'gabungan':kode(S.a1[0].k,S.a1[0].t)}`,'dipakai satu kali',r.ptk],['Penghasilan kena pajak (PKP)','neto − PTKP, dibulatkan ke bawah ribuan',r.pkp,1],
+ [ph?'PPh atas PKP gabungan':'PPh terutang','tarif Pasal 17 (bagian 6)',r.gab,1],...(ph?[['PPh terutang bagian Anda','proporsional menurut neto',r.ter,1]]:[]),
+ ['Kredit: PPh dipotong A1','',r.pphA],...(S.bupot?[['Kredit: bukti potong lain','',S.bupot]]:[]),...(S.pb.on&&S.pb.kredit?[['Kredit: pekerjaan bebas','',S.pb.kredit]]:[]),...(S.us.on&&!r.fin&&S.us.kredit?[['Kredit: usaha','',S.us.kredit]]:[]),
+ ['Kurang/(lebih) bayar','terutang − kredit',r.sel,1],...(r.fin?[['PPh final usaha (info)','0,5% × (omzet − Rp500 juta), dibayar terpisah',r.final]]:[])];
+ LAST={r,W};$('#ws').innerHTML='<table>'+W.map(x=>`<tr class="${x[3]?'t':''}"><td>${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</td><td>${R(x[2])}</td></tr>`).join('')+'</table>';
+ $('#lap').innerHTML='<table><tr><th>Lapisan PKP</th><th class="r">Tarif</th><th class="r">PKP di lapisan</th><th class="r">Pajak</th></tr>'+r.rows.map(x=>`<tr class="${x.x?'':'z'}"><td>${x.lo?'di atas '+R(x.lo):'0'}${x.hi<1e12?' s.d. '+R(x.hi):' ke atas'}</td><td>${x.r*100}%</td><td>${R(x.x)}</td><td>${R(x.v)}</td></tr>`).join('')+`<tr class="t"><td colspan="3">Total (PKP ${R(r.pkp)})</td><td>${R(r.gab)}</td></tr></table>`;
+ const C=[['neto',r.neto],['ptkp',r.ptk],['pkp',r.pkp],['ter',r.ter],['dip',r.kr],['sel',Math.abs(r.sel)]],H={neto:'Neto berbeda: cek pengurang di A1 dan bukti potong ter-prefill yang tidak dikenal.',ptkp:'PTKP berbeda: cek status kawin dan tanggungan di Coretax (Profil Saya, Unit Pajak Keluarga).',pkp:'PKP berbeda padahal neto dan PTKP sama: periksa pembulatan ribuan atau zakat.',ter:'PPh terutang berbeda padahal PKP sama: periksa lapisan tarif.',dip:'Kredit berbeda: periksa bukti potong ganda.',sel:'Selisih akhir berbeda: telusuri dari baris pertama yang tidak sesuai.'},out=[];
+ C.forEach(([k,v])=>{$('#v_'+k).textContent='Hitung: '+R(v);const x=S.c[k],m=$('#m_'+k);if(x==null){m.innerHTML='';return}const d=x-v;m.innerHTML=Math.abs(d)<1?'<span class="ok">✓ sesuai</span>':`<span class="no">✗ ${R(d)}</span>`;if(Math.abs(d)>=1)out.push(H[k])});
+ r.a.forEach((x,i)=>{if(!r.miss&&Math.abs(x.pph-x.ref)>=1)out.push(`A1 #${i+1}: PPh di A1 (${R(x.pph)}) berbeda dari hitung ulang dengan PTKP A1 (${R(x.ref)}): kemungkinan lebih/kurang potong, koordinasikan dengan pemberi kerja.`)});
+ if(S.a1.some(x=>ptkp(x.k,x.t)!==r.pS))out.push('Status PTKP antar-A1 berbeda. Di SPT, PTKP hanya dipakai sekali (di sini mengikuti A1 #1); bandingkan dengan PTKP di Coretax.');
+ LAST.C=C;LAST.out=out;{const ok=!r.empty&&!r.miss;$('#pvx').hidden=!ok;$('#xb').innerHTML=ok?'':'<p class="mut">Lengkapi data (termasuk PPh Pasal 21 dari A1) agar pratinjau dan unduhan muncul.</p>';if(ok)renderPv()}
+ $('#dg').innerHTML=out.map(x=>`<li>${x}</li>`).join('')}
+
+function render(){const K=location.hash==='#kalkulator';
+ $('#nav').innerHTML=`<a href="#simulasi" class="${K?'':'on'}">1. Simulasi</a><a href="#kalkulator" class="${K?'on':''}">2. Kalkulator</a>`;
+ $('#app').innerHTML=K?viewK():viewS();paint()}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+document.addEventListener('input',e=>{const t=e.target,d=t.value.replace(/\D/g,'');
+ if(t.dataset.m){setp(t.dataset.m,d===''?(t.dataset.auto?null:0):+d)}else if(t.dataset.cc){if(d==='')delete S.c[t.dataset.cc];else S.c[t.dataset.cc]=+d}else return;
+ t.value=d?(+d).toLocaleString('id-ID'):'';paint()});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.s){setp(t.dataset.s,isNaN(t.value)?t.value:+t.value);render()}else if(t.dataset.b){setp(t.dataset.b,t.checked?1:0);render()}});
+document.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.auto)paint()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.pv){PV.tab=d.pv;PV.sheet=0;renderPv();return}if(d.ps!=null){PV.sheet=+d.ps;renderPv();return}if(d.x){d.x==='xlsx'?saveXlsx():saveDocx();return}if(d.th){theme(d.th);return}if(d.q){const[c,o]=d.q.split(':');CARDS[c].o[o][1](S)}else if(d.ex!=null)S=+d.ex===2?mkPH():mk(+d.ex);else if(d.add)S.a1.push(A1N());else if(d.est!=null)S.est=+d.est;else if(d.rm)S.a1.splice(+d.rm,1);else return;render()});
+// ===== EKSPOR: Excel (SheetJS) dan Word (docx minimal lewat JSZip) =====
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CL={neto:'Penghasilan neto',ptkp:'PTKP',pkp:'PKP',ter:'PPh terutang',dip:'PPh dipotong/dipungut pihak lain',sel:'Kurang/lebih bayar (tanpa tanda)'};
+function report(){const{r,W,C,out}=LAST,tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ const sum=[['Tanggal',tgl],['Status SPT',r.status==='nihil'?'NIHIL':r.status==='kurang'?'KURANG BAYAR':'LEBIH BAYAR'],['Jumlah',Math.abs(r.sel)],['Tarif marginal',r.marg*100+'%'],['Jalur lapor',r.m?'M-Pajak atau Portal Coretax':'Portal Coretax']];
+ if(r.final)sum.push(['PPh final usaha (dibayar terpisah)',r.final]);
+ const inp=[];S.a1.forEach((x,i)=>{const a=r.a[i],n=`A1 #${i+1}: `;inp.push([n+'penghasilan bruto',x.bruto],[n+'pengurang penghasilan bruto',a.pg],[n+'PPh Pasal 21 dipotong'+(x.pph==null?' (estimasi)':''),a.pph],[n+'status PTKP',kode(x.k,x.t)])});
+ inp.push(['Penghasilan pasangan',{tidak:'Tidak ada / tidak kawin',gabung:'Istri satu pemberi kerja (gabung)',phmt:'Pisah harta / memilih terpisah'}[S.kel]]);
+ if(S.kel==='phmt')inp.push(['Bruto istri',S.iB],['Pengurang istri',S.iP],['PPh dipotong istri',S.iPph]);
+ if(S.zakat)inp.push(['Zakat/sumbangan wajib',S.zakat]);if(S.bupot)inp.push(['Bukti potong lain (kredit)',S.bupot]);
+ if(S.pb.on)inp.push(['Pekerjaan bebas: peredaran bruto',S.pb.omzet],['Pekerjaan bebas: norma',S.pb.norma+'%'],['Pekerjaan bebas: pemberitahuan NPPN',S.pb.npb?'Sudah':'Belum'],['Pekerjaan bebas: kredit pajak',S.pb.kredit]);
+ if(S.us.on){inp.push(['Usaha: metode',S.us.mode==='final'?'PPh final 0,5%':'Neto biasa (Pasal 17)'],['Usaha: omzet',S.us.omzet]);if(S.us.mode!=='final')inp.push(['Usaha: neto',S.us.neto],['Usaha: kredit pajak',S.us.kredit])}
+ return{sum,inp,ws:W.map(x=>[x[0],x[1]||'',x[2]]),lap:r.rows.map(x=>[(x.lo?'di atas '+R(x.lo):'0')+(x.hi<1e12?' s.d. '+R(x.hi):' ke atas'),x.r*100+'%',x.x,x.v]),
+  cm:Object.keys(S.c).map(k=>{const v=C.find(c=>c[0]===k)[1];return[CL[k],S.c[k],v,S.c[k]-v]}),wn:[...r.w,...out]}}
+async function saveFile(name,blob){
+  const m=$('#xm');
+  try{
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    m.textContent='Berkas siap: '+name;
+  }catch(e){
+    m.textContent='Gagal menyimpan berkas ('+((e&&e.code)||'error')+').';
+  }
+}
+function parts(d){const P=[['title','Hasil Perhitungan SPT Tahunan'],['small','Simulasi edukasi, bukan keputusan DJP. Tanggal '+d.sum[0][1]],['h','Ringkasan'],['tbl',['Uraian','Nilai'],d.sum.slice(1),[4500,4500]],['h','Data yang dimasukkan'],['tbl',['Data','Nilai'],d.inp,[5400,3600]],['h','Lembar hitung'],['tbl',['Uraian','Keterangan','Nilai'],d.ws,[3800,3200,2200]],['h','Tarif Pasal 17 per lapisan'],['tbl',['Lapisan PKP','Tarif','PKP di lapisan','Pajak'],d.lap,[4000,1000,2300,2300]]];
+ if(d.cm.length)P.push(['h','Pencocokan dengan Coretax'],['tbl',['Uraian','Coretax','Hitungan','Selisih'],d.cm,[3200,2000,2000,2000]]);
+ if(d.wn.length)P.push(['h','Catatan'],...d.wn.map(x=>['p','• '+x]));
+ P.push(['small','Dokumen ini hasil simulasi edukasi, bukan keputusan DJP. Untuk kepastian, hubungi Kring Pajak 1500200 atau KPP Anda.']);return P}
+function sheets(d){return[['Ringkasan',[['Hasil perhitungan SPT Tahunan (simulasi edukasi)'],[],...d.sum,[],['Catatan'],...d.wn.map(x=>[x]),['Simulasi edukasi, bukan keputusan DJP.']],[40,50]],['Input',[['Data','Nilai'],...d.inp],[46,28]],['Lembar hitung',[['Uraian','Keterangan','Nilai (Rp)'],...d.ws],[40,44,20]],['Tarif Pasal 17',[['Lapisan PKP','Tarif','PKP di lapisan (Rp)','Pajak (Rp)'],...d.lap],[34,10,22,18]],...(d.cm.length?[['Cocokkan Coretax',[['Uraian','Coretax (Rp)','Hitungan (Rp)','Selisih (Rp)'],...d.cm],[36,18,18,18]]]:[])]}
+async function saveXlsx(){const wb=XLSX.utils.book_new();sheets(report()).forEach(([n,aoa,w])=>{const s=XLSX.utils.aoa_to_sheet(aoa);Object.keys(s).forEach(k=>{if(k[0]!=='!'&&typeof s[k].v==='number')s[k].z='#,##0'});s['!cols']=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,s,n)});
+ return saveFile('spt-hasil-perhitungan.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]))}
+const fm=(v,k)=>v==null?'':esc(typeof v==='number'?(k?R(v):v.toLocaleString('id-ID')):v);
+const docHTML=d=>parts(d).map(([k,a,b])=>k==='title'?`<h3>${esc(a)}</h3>`:k==='small'?`<p class="ps">${esc(a)}</p>`:k==='h'?`<h4>${esc(a)}</h4>`:k==='p'?`<p>${esc(a)}</p>`:`<table class="pv"><tr>${a.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${b.map(r=>`<tr>${r.map((v,i)=>`<td class="${i&&typeof v==='number'?'r':''}">${fm(v,1)}</td>`).join('')}</tr>`).join('')}</table>`).join('');
+const sheetHTML=([n,aoa,w])=>{const c=Math.max(...aoa.map(r=>r.length),1),L=i=>String.fromCharCode(65+i);
+ return`<div><table class="xl"><tr><th></th>${Array.from({length:c},(_,i)=>`<th style="min-width:${(w[i]||12)*7}px">${L(i)}</th>`).join('')}</tr>${aoa.map((r,ri)=>`<tr><th>${ri+1}</th>${Array.from({length:c},(_,i)=>`<td class="${typeof r[i]==='number'?'r':''}">${fm(r[i])}</td>`).join('')}</tr>`).join('')}</table></div>`};
+const PV={tab:'docx',sheet:0,from:null};
+function renderPv(){const sc=$('#pvc'),st=sc.scrollTop,sl=sc.scrollLeft,d=report(),X=PV.tab==='xlsx',SH=sheets(d),lib=X?typeof XLSX!=='undefined':typeof JSZip!=='undefined';
+ PV.sheet=Math.min(PV.sheet,SH.length-1);
+ $('#pvt').innerHTML=`<button data-pv="docx" class="${X?'':'on'}">Word</button><button data-pv="xlsx" class="${X?'on':''}">Excel</button>`;
+ $('#pvc').innerHTML=X?`<div class="sht">${SH.map((s,i)=>`<button data-ps="${i}" class="${i===PV.sheet?'on':''}">${esc(s[0])}</button>`).join('')}</div>${sheetHTML(SH[PV.sheet])}`:`<div class="paper">${docHTML(d)}</div>`;
+ $('#pvf').innerHTML=`<span class="mut">spt-hasil-perhitungan.${PV.tab} · tampilan di ${X?'Excel':'Word'} bisa sedikit berbeda</span>${lib?`<button class="pri" data-x="${PV.tab}">Unduh ${X?'Excel':'Word'}</button>`:'<span class="mut">Pustaka berkas gagal dimuat.</span>'}`;sc.scrollTop=st;sc.scrollLeft=sl}
+const wx=(t,o)=>`<w:r><w:rPr>${o.b?'<w:b/>':''}${o.sz?`<w:sz w:val="${o.sz}"/>`:''}</w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r>`;
+const wp=(t,o={})=>`<w:p><w:pPr><w:spacing w:before="${o.h?240:40}" w:after="40"/>${o.r?'<w:jc w:val="right"/>':''}</w:pPr>${wx(t,o)}</w:p>`;
+const wt=(head,rows,ws)=>{const cell=(t,i,b)=>`<w:tc><w:tcPr><w:tcW w:w="${ws[i]}" w:type="dxa"/></w:tcPr>${wp(typeof t==='number'?R(t):String(t),{b,r:i>0&&typeof t==='number'})}</w:tc>`;
+ return`<w:tbl><w:tblPr><w:tblW w:w="${ws.reduce((a,b)=>a+b)}" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:color="BBBBBB"/>`).join('')}</w:tblBorders></w:tblPr>${[head,...rows].map((r,ri)=>`<w:tr>${r.map((t,i)=>cell(t,i,ri===0)).join('')}</w:tr>`).join('')}</w:tbl>`};
+async function saveDocx(){const d=report(),B=parts(d).map(([k,a,b,c])=>k==='title'?wp(a,{b:1,sz:36}):k==='small'?wp(a,{sz:18,h:1}):k==='h'?wp(a,{b:1,h:1,sz:26}):k==='p'?wp(a):wt(a,b,c));
+ const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',z=new JSZip();
+ z.file('[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+ z.file('_rels/.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+ z.file('word/document.xml',X+`<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${B.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>`);
+ return saveFile('spt-hasil-perhitungan.docx',await z.generateAsync({type:'blob'}))}
+const TH=[['auto','Otomatis'],['light','Cerah'],['dark','Gelap']];
+let th='auto';try{th=localStorage.getItem('spt-tema')||'auto'}catch(e){}
+function theme(t){th=t;const r=document.documentElement;t==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',t);try{localStorage.setItem('spt-tema',t)}catch(e){}
+ $('#th').innerHTML=TH.map(([v,l])=>`<button data-th="${v}" aria-pressed="${th===v}" class="${th===v?'on':''}">${v==='light'?'☀ ':v==='dark'?'☾ ':''}${l}</button>`).join('')}
+theme(th);
+if(!location.hash)history.replaceState(null,'','#simulasi');
+render();
+const T=selfTest();$('#ft').textContent=`Pengingat: ${T.filter(Boolean).length}/${T.length} terpenuhi. Aturan: PTKP Rp54 juta + kawin/tanggungan, tarif Pasal 17, biaya jabatan 5% maks Rp6 juta per pemberi kerja, PPh final 0,5% dengan omzet Rp500 juta pertama bebas. Aplikasi pribadi untuk edukasi, bukan aplikasi resmi DJP.`;
+</script></body></html>
