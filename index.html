@@ -261,8 +261,11 @@ function renderPv(){const sc=$('#pvc'),st=sc.scrollTop,sl=sc.scrollLeft,d=report
  $('#pvf').innerHTML=`<span class="mut">spt-hasil-perhitungan.${PV.tab} · tampilan di ${X?'Excel':'Word'} bisa sedikit berbeda</span>${lib?`<button class="pri" data-x="${PV.tab}">Unduh ${X?'Excel':'Word'}</button>`:'<span class="mut">Pustaka berkas gagal dimuat.</span>'}`;sc.scrollTop=st;sc.scrollLeft=sl}
 const wx=(t,o)=>`<w:r><w:rPr>${o.b?'<w:b/>':''}${o.sz?`<w:sz w:val="${o.sz}"/>`:''}</w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r>`;
 const wp=(t,o={})=>`<w:p><w:pPr><w:spacing w:before="${o.h?240:40}" w:after="40"/>${o.r?'<w:jc w:val="right"/>':''}</w:pPr>${wx(t,o)}</w:p>`;
-const wt=(head,rows,ws)=>{const cell=(t,i,b)=>`<w:tc><w:tcPr><w:tcW w:w="${ws[i]}" w:type="dxa"/></w:tcPr>${wp(typeof t==='number'?R(t):String(t),{b,r:i>0&&typeof t==='number'})}</w:tc>`;
- return`<w:tbl><w:tblPr><w:tblW w:w="${ws.reduce((a,b)=>a+b)}" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:color="BBBBBB"/>`).join('')}</w:tblBorders></w:tblPr>${[head,...rows].map((r,ri)=>`<w:tr>${r.map((t,i)=>cell(t,i,ri===0)).join('')}</w:tr>`).join('')}</w:tbl>`};
+const wt = (head, rows, ws) => {
+  const cell = (t, i, b) =>
+    `<w:tc><w:tcPr><w:tcW w:w="${ws[i]}" w:type="dxa"/></w:tcPr>${wp(typeof t === 'number' ? R(t) : String(t), { b, r: i > 0 && typeof t === 'number' })}</w:tc>`;
+  return `<w:tbl><w:tblPr><w:tblW w:w="${ws.reduce((a, b) => a + b)}" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s => `<w:${s} w:val="single" w:sz="4" w:color="BBBBBB"/>`).join('')}</w:tblBorders><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr>${[head, ...rows].map((r, ri) => `<w:tr>${r.map((t, i) => cell(t, i, ri === 0)).join('')}</w:tr>`).join('')}</w:tbl>`;
+};
 async function saveDocx(){const d=report(),B=parts(d).map(([k,a,b,c])=>k==='title'?wp(a,{b:1,sz:36}):k==='small'?wp(a,{sz:18,h:1}):k==='h'?wp(a,{b:1,h:1,sz:26}):k==='p'?wp(a):wt(a,b,c));
  const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',z=new JSZip();
  z.file('[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
